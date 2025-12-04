@@ -1,0 +1,17 @@
+<div class="container">
+
+  <div class="avatar">{{ getInitial() }}</div>
+
+  <h1>Bienvenue {{ user?.nom || 'sur MyApp ' }} 🎉!</h1>
+
+  <div class="info-box">
+     <p>Voici vos informations de compte :</p>
+
+    <p *ngIf="user?.nom"><strong>Nom :</strong> {{ user.nom }}</p>
+    <p><strong>Email :</strong> {{ user?.email }}</p>
+  </div>
+
+  <button class="logout-btn" (click)="logout()">
+     Se déconnecter
+  </button>
+</div>

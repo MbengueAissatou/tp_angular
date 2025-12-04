@@ -1,0 +1,42 @@
+<div class="container">
+
+  <div class="icon-circle">📝</div>
+
+  <h1>Créer un compte</h1>
+  <p>Rejoignez-nous dès aujourd'hui</p>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <label>Nom complet</label>
+    <input type="text" formControlName="nom" placeholder="Astou Mbengue">
+    <p class="error" *ngIf="nom?.invalid && nom?.touched">
+      Le nom est obligatoire
+    </p>
+
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="exemple@email.com">
+    <p class="error" *ngIf="email?.invalid && email?.touched">
+      <span *ngIf="email?.errors?.['required']">L'email est obligatoire</span>
+      <span *ngIf="email?.errors?.['email']">Format email invalide</span>
+    </p>
+
+    <label>Mot de passe</label>
+    <input type="password" formControlName="password" placeholder="••••••••">
+    <p class="error" *ngIf="password?.invalid && password?.touched">
+      <span *ngIf="password?.errors?.['required']">Le mot de passe est obligatoire</span>
+      <span *ngIf="password?.errors?.['minlength']">Minimum 6 caractères requis</span>
+    </p>
+
+    <label>Confirmer le mot de passe</label>
+    <input type="password" formControlName="confirmPassword" placeholder="••••••••">
+    <p class="error" *ngIf="registerForm.errors?.['passwordMismatch'] && confirmPassword?.touched">
+      Les mots de passe ne correspondent pas
+    </p>
+
+    <button type="submit" [disabled]="registerForm.invalid">S'inscrire</button>
+
+    <p class="link-text">
+      Déjà un compte ? <a routerLink="/login">Se connecter</a>
+    </p>
+  </form>
+</div>

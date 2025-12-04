@@ -1,0 +1,32 @@
+<div class="container">
+  <!-- Icône au-dessus du titre -->
+  <div class="icon-circle">
+    🔑
+  </div>
+
+  <h1>Bienvenue</h1>
+  <p>Connectez-vous à votre compte</p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="submit()">
+
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="exemple@email.com">
+    <p class="error" *ngIf="loginForm.controls['email'].invalid && loginForm.controls['email'].touched">
+      Email invalide
+    </p>
+
+    <label>Mot de passe</label>
+    <input type="password" formControlName="password" placeholder="••••••••">
+    <p class="error" *ngIf="loginForm.controls['password'].invalid && loginForm.controls['password'].touched">
+      Mot de passe minimum 6 caractères
+    </p>
+
+    <button type="submit">Se connecter</button>
+
+    <p class="link-text">
+      Pas encore de compte ?
+      <a routerLink="/register">S'inscrire</a>
+    </p>
+
+  </form>
+</div>
